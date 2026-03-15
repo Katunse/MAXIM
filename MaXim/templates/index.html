@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Derpy Messenger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app">
+        <!-- Левая панель с вкладками -->
+        <div class="contacts-sidebar" id="contactsSidebar">
+            <div class="sidebar-header">
+                🤎 Мессенджер
+                <button class="logout-button" id="logoutBtn">Выйти</button>
+            </div>
+            
+            <!-- Табы -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="friends">Контакты</button>
+                <button class="tab-btn" data-tab="requests">Запросы <span id="requestsBadge" class="badge">0</span></button>
+                <button class="tab-btn" data-tab="search">Поиск</button>
+            </div>
+
+            <!-- Контент вкладок -->
+            <div class="tab-content" id="tabContent">
+                <!-- Вкладка Контакты -->
+                <div class="tab-pane active" id="tabFriends">
+                    <ul class="contacts-list" id="contactsList"></ul>
+                </div>
+
+                <!-- Вкладка Запросы -->
+                <div class="tab-pane" id="tabRequests">
+                    <ul class="requests-list" id="requestsList"></ul>
+                </div>
+
+                <!-- Вкладка Поиск -->
+                <div class="tab-pane" id="tabSearch">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Введите имя...">
+                        <button id="searchBtn">Найти</button>
+                    </div>
+                    <ul class="search-results" id="searchResults"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Область чата (без изменений) -->
+        <div class="chat-area" id="chatArea">
+            <div class="chat-header">
+                <button class="back-button" id="backButton">←</button>
+                <span class="contact-name" id="currentContactName">Выберите контакт</span>
+            </div>
+            <div class="messages-container" id="messagesContainer"></div>
+            <div class="input-area">
+                <input type="text" id="messageInput" placeholder="Введите сообщение..." autocomplete="off">
+                <button id="sendButton">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

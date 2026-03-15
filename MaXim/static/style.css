@@ -1,0 +1,672 @@
+/* ===== DARK-NEON INTENSE ===== */
+:root {
+    --bg-deep: #080b10;
+    --bg-sidebar: #11161f;
+    --bg-chat: #0c1018;
+    --bg-message-in: #1e2635;
+    --bg-message-out: #002b4d;
+    --neon-bright: #00ffff;
+    --neon-soft: #40ffff;
+    --neon-glow: 0 0 15px #00ffff, 0 0 30px rgba(0, 255, 255, 0.3);
+    --text-primary: #f0f6ff;
+    --text-secondary: #b8cdff;
+    --border-neon: rgba(0, 255, 255, 0.3);
+    --avatar-gradient: linear-gradient(145deg, #00ffff, #0088ff);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: var(--bg-deep);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.app {
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+    max-height: 900px;
+    background: var(--bg-sidebar);
+    border-radius: 36px;
+    box-shadow: 0 30px 60px -10px black, 0 0 0 1px rgba(0, 255, 255, 0.2);
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    backdrop-filter: blur(4px);
+}
+
+/* ===== СПИСОК КОНТАКТОВ ===== */
+.contacts-sidebar {
+    width: 35%;
+    max-width: 400px;
+    min-width: 280px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid rgba(0, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-header {
+    padding: 28px 20px 20px;
+    background: linear-gradient(180deg, rgba(0, 255, 255, 0.1), transparent 80%);
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--border-neon);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 0 8px cyan;
+}
+
+.sidebar-header::before {
+    content: "💬";
+    font-size: 2rem;
+    filter: drop-shadow(0 0 8px cyan);
+}
+
+/* Кнопка выхода */
+.logout-button {
+    background: rgba(255, 0, 0, 0.2);
+    border: 1px solid #ff4444;
+    border-radius: 20px;
+    padding: 6px 16px;
+    color: #ff8888;
+    font-size: 0.9rem;
+    margin-left: auto; /* прижимает к правому краю */
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.logout-button:hover {
+    background: rgba(255, 0, 0, 0.4);
+    border-color: #ff4444;
+    color: white;
+}
+
+.contacts-list {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    padding: 12px 8px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    margin: 4px 0;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-secondary);
+    position: relative;
+    border: 1px solid transparent;
+}
+
+.contact-item:hover {
+    background: rgba(0, 255, 255, 0.08);
+    border-color: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    transform: translateX(4px);
+}
+
+.contact-item.active {
+    background: linear-gradient(95deg, rgba(0, 255, 255, 0.25), rgba(0, 255, 255, 0.05) 80%);
+    color: white;
+    border-left: 4px solid var(--neon-bright);
+    box-shadow: inset 0 0 0 1px rgba(0, 255, 255, 0.3);
+}
+
+.contact-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 24% 76% 35% 65% / 41% 35% 65% 59%;
+    background: var(--avatar-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #080b10;
+    margin-right: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 10px 20px -5px black, 0 0 0 2px rgba(255,255,255,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.contact-item:hover .contact-avatar {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: var(--neon-glow);
+}
+
+.contact-info {
+    flex: 1;
+    overflow: hidden;
+}
+
+.contact-name {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.contact-preview {
+    font-size: 0.85rem;
+    color: #99b8ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.9;
+}
+
+/* ===== ОБЛАСТЬ ЧАТА ===== */
+.chat-area {
+    flex: 1;
+    background: var(--bg-chat);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-image: 
+        radial-gradient(circle at 30% 50%, rgba(0, 255, 255, 0.03) 0%, transparent 30%),
+        repeating-linear-gradient(45deg, rgba(0,255,255,0.01) 0px, rgba(0,255,255,0.01) 2px, transparent 2px, transparent 6px);
+}
+
+.chat-header {
+    padding: 18px 24px;
+    background: rgba(10, 15, 25, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 2px solid var(--neon-bright);
+    display: flex;
+    align-items: center;
+    color: white;
+    gap: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.back-button {
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid var(--neon-bright);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: none; /* по умолчанию скрыта */
+    align-items: center;
+    justify-content: center;
+    color: var(--neon-bright);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 0 10px rgba(0,255,255,0.3);
+}
+
+.back-button:hover {
+    background: var(--neon-bright);
+    color: black;
+    box-shadow: 0 0 25px cyan;
+}
+
+.chat-header .contact-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-shadow: 0 0 10px cyan;
+}
+
+.messages-container {
+    flex: 1;
+    padding: 28px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-behavior: smooth;
+}
+
+.message {
+    max-width: 70%;
+    padding: 12px 18px;
+    border-radius: 28px;
+    font-size: 1rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+    position: relative;
+    animation: messageFloat 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.message.incoming {
+    align-self: flex-start;
+    background: var(--bg-message-in);
+    color: var(--text-primary);
+    border-bottom-left-radius: 8px;
+    border-left: 4px solid var(--neon-bright);
+}
+
+.message.outgoing {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #003a66, #002244);
+    color: white;
+    border-bottom-right-radius: 8px;
+    border-right: 4px solid var(--neon-bright);
+    box-shadow: 0 8px 20px rgba(0, 255, 255, 0.2);
+}
+
+.message .sender-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--neon-bright);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px currentColor;
+}
+
+.input-area {
+    padding: 20px 24px;
+    background: rgba(10, 15, 25, 0.9);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(0, 255, 255, 0.3);
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.input-area input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 40px;
+    padding: 16px 24px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.2s;
+    box-shadow: inset 0 2px 5px black;
+}
+
+.input-area input:focus {
+    border-color: var(--neon-bright);
+    box-shadow: 0 0 0 4px rgba(0, 255, 255, 0.2), inset 0 2px 5px black;
+    background: black;
+}
+
+.input-area input::placeholder {
+    color: #6f8fbf;
+    font-weight: 300;
+}
+
+.input-area button {
+    background: var(--neon-bright);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #080b10;
+    font-size: 1.8rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 20px cyan, 0 5px 10px black;
+    border: 1px solid white;
+}
+
+.input-area button:hover {
+    background: #80ffff;
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 35px cyan;
+}
+
+.input-area button:active {
+    transform: scale(0.9);
+}
+
+@keyframes messageFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== СКРОЛЛБАРЫ ===== */
+.messages-container::-webkit-scrollbar,
+.contacts-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages-container::-webkit-scrollbar-track,
+.contacts-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.messages-container::-webkit-scrollbar-thumb,
+.contacts-list::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.4);
+    border-radius: 20px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover,
+.contacts-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.8);
+    box-shadow: 0 0 10px cyan;
+}
+
+/* ===== СТРАНИЦЫ АВТОРИЗАЦИИ ===== */
+.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--bg-deep);
+    padding: 20px;
+}
+.auth-container {
+    background: var(--bg-sidebar);
+    border: 1px solid var(--neon-bright);
+    border-radius: 32px;
+    padding: 40px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.3);
+    text-align: center;
+}
+.auth-container h2 {
+    color: white;
+    margin-bottom: 24px;
+    text-shadow: 0 0 10px cyan;
+}
+.auth-container input {
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--border-neon);
+    border-radius: 40px;
+    padding: 14px 18px;
+    color: white;
+    margin-bottom: 16px;
+    outline: none;
+}
+.auth-container input:focus {
+    border-color: var(--neon-bright);
+    box-shadow: 0 0 0 4px rgba(0,255,255,0.2);
+}
+.auth-container button {
+    background: var(--neon-bright);
+    border: none;
+    border-radius: 40px;
+    padding: 14px 30px;
+    color: #080b10;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 0 20px cyan;
+}
+.auth-container p {
+    color: #b8cdff;
+    margin-top: 20px;
+}
+.auth-container a {
+    color: var(--neon-bright);
+    text-decoration: none;
+}
+.auth-container a:hover {
+    text-decoration: underline;
+}
+.error {
+    color: #ff6b6b;
+    margin-bottom: 16px;
+}
+
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+@media (max-width: 768px) {
+    .app {
+        max-height: 100%;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .contacts-sidebar {
+        width: 100%;
+        max-width: 100%;
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 10;
+        transform: translateX(0);
+    }
+
+    .contacts-sidebar.hide {
+        transform: translateX(-100%);
+    }
+
+    .chat-area {
+        width: 100%;
+    }
+
+    .back-button {
+        display: flex;  /* показываем на мобильных */
+        width: 48px;
+        height: 48px;
+        font-size: 2rem;
+    }
+
+    .chat-header .contact-name {
+        font-size: 1.2rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1;
+    }
+
+    .message {
+        max-width: 85%;
+        font-size: 1rem;
+        padding: 12px 16px;
+    }
+
+    .input-area {
+        padding: 12px 16px;
+    }
+
+    .input-area input {
+        padding: 14px 18px;
+        font-size: 1rem;
+    }
+
+    .input-area button {
+        width: 52px;
+        height: 52px;
+        font-size: 1.6rem;
+    }
+
+    .contact-item {
+        padding: 16px 20px;
+    }
+
+    .contact-avatar {
+        width: 56px;
+        height: 56px;
+        font-size: 1.8rem;
+    }
+}
+
+/* ===== ВЫДЕЛЕНИЕ ТЕКСТА ===== */
+::selection {
+    background: cyan;
+    color: black;
+}
+
+/* ===== ПОИСК ===== */
+.search-container {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-neon);
+}
+
+.search-container input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-neon);
+    border-radius: 24px;
+    padding: 10px 16px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.search-container input:focus {
+    border-color: var(--neon-bright);
+    box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.2);
+}
+
+.search-container input::placeholder {
+    color: #6f8fbf;
+    font-weight: 300;
+}
+
+/* ===== ТАБЫ ===== */
+.tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-neon);
+    padding: 0 10px;
+    background: rgba(0,0,0,0.2);
+}
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 0;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+}
+.tab-btn.active {
+    color: var(--neon-bright);
+    border-bottom-color: var(--neon-bright);
+    text-shadow: 0 0 8px var(--neon-bright);
+}
+.badge {
+    background: #ff4444;
+    color: white;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    margin-left: 5px;
+}
+.tab-content {
+    flex: 1;
+    overflow-y: auto;
+}
+.tab-pane {
+    display: none;
+    height: 100%;
+}
+.tab-pane.active {
+    display: block;
+}
+
+/* ===== СПИСОК ЗАПРОСОВ ===== */
+.requests-list, .search-results {
+    list-style: none;
+    padding: 10px;
+}
+.request-item, .search-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-neon);
+}
+.request-info {
+    flex: 1;
+}
+.request-actions button {
+    background: none;
+    border: 1px solid var(--neon-bright);
+    border-radius: 16px;
+    padding: 6px 12px;
+    margin-left: 5px;
+    color: var(--neon-bright);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.request-actions button:hover {
+    background: var(--neon-bright);
+    color: black;
+}
+
+/* ===== ПОИСК ===== */
+.search-container {
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+}
+.search-container input {
+    flex: 1;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--border-neon);
+    border-radius: 24px;
+    padding: 10px 16px;
+    color: white;
+}
+.search-container button {
+    background: var(--neon-bright);
+    border: none;
+    border-radius: 24px;
+    padding: 10px 20px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+.search-item .add-friend {
+    background: none;
+    border: 1px solid var(--neon-bright);
+    border-radius: 16px;
+    padding: 6px 12px;
+    color: var(--neon-bright);
+    cursor: pointer;
+}
+.search-item .add-friend:hover {
+    background: var(--neon-bright);
+    color: black;
+}
+
+/* ===== НЕПРОЧИТАННЫЕ СООБЩЕНИЯ ===== */
+.unread-badge {
+    background: var(--neon-bright);
+    color: #080b10;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    margin-left: 8px;
+    display: inline-block;
+    box-shadow: 0 0 8px var(--neon-bright);
+}
+.contact-item.active .unread-badge {
+    background: white;
+    color: black;
+    box-shadow: none;
+}
